@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 8 - Flexbox Cards Layout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    header {
+      background-color: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 30px;
+      justify-content: center;
+    }
+.card {
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .card p {
+      flex-grow: 1;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .cards-container {
+        flex-direction: column;
+        align-items: center;
+      }
+ }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Web Topics Grid</h1>
+    <p>Using Flexbox to Display Cards</p>
+  </header>
+
+  <div class="cards-container">
+    <div class="card">
+      <h3>HTML</h3>
+      <p>Learn the structure of web pages using semantic tags and clean markup.</p>
+    </div>
+    <div class="card">
+      <h3>CSS</h3>
+      <p>Style and layout your site using modern techniques like Flexbox and Grid.</p>
+    </div>
+    <div class="card">
+      <h3>JavaScript</h3>
+      <p>Add interactivity and dynamic behavior to your pages with JS.</p>
+    </div>
+    <div class="card">
+      <h3>Accessibility</h3>
+      <p>Make sure your content is usable for everyone, including people with disabilities.</p>
+    </div>
+  </div>
+<footer>
+    Flexbox Layout Demo – Task 8 | © 2025
+  </footer>
+
+</body>
+</html>
+
+
+
