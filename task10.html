@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 10 - Accessible Rohit Sharma Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f9f9f9;
+    }
+    form {
+      max-width: 400px;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      background: #004080;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:focus {
+      outline: 3px solid #80d4ff;
+    }
+    a.skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #000;
+      color: #fff;
+      padding: 8px;
+      z-index: 100;
+    }
+    a.skip-link:focus {
+      top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-form" class="skip-link">Skip to form</a>
+
+  <h1>Fan Registration - Rohit Sharma</h1>
+
+  <form id="main-form" role="form" aria-labelledby="form-title">
+    <h2 id="form-title">Join the Rohit Sharma Fan Club</h2>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" name="name" required aria-required="true">
+
+    <label for="email">Email Address:</label>
+    <input type="email" id="email" name="email" required aria-required="true">
+
+    <label for="country">Country:</label>
+    <select id="country" name="country" required aria-required="true">
+      <option value="">Select your country</option>
+      <option value="India">India</option>
+      <option value="Australia">Australia</option>
+      <option value="UK">UK</option>
+    </select>
+
+    <button type="submit">Join Now</button>
+  </form>
+
+</body>
+</html>
+
