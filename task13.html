@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rohit Sharma | Stylish Photo Gallery</title>
+  <style>
+    body {
+  background-image: url('https://wallpapers.com/images/hd/sunset-cricket-match-melbourne-cricket-ground-b2r7r1pnxkvo0iua.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+    }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+ .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+figure {
+      margin: 0;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+figure img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    figure img:hover {
+      opacity: 0.8;
+    }
+
+    figcaption {
+      padding: 8px;
+      font-size: 14px;
+      text-align: center;
+      background: #eee;
+    }
+
+    /* Lightbox styles */
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+display: none;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1000;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80vh;
+      border: 4px solid #fff;
+      border-radius: 8px;
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+
+    .close {
+      position: fixed;
+      top: 20px;
+      right: 30px;
+      font-size: 30px;
+      color: #fff;
+      text-decoration: none;
+ font-weight: bold;
+}
+ .close-text {
+      margin-top: 15px;
+      color: #ccc;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .skip-link:focus {
+      position: static;
+      background: #000;
+      color: #fff;
+      padding: 10px;
+      z-index: 1000;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        font-size: 22px;
+        padding: 15px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#gallery" class="skip-link">Skip to gallery</a>
+
+  <header>
+    🏏 Rohit Sharma Photo Gallery
+  </header>
+
+  <section id="gallery" class="gallery" aria-label="Rohit Sharma image gallery">
+    <figure>
+      <img src="https://www.mykhel.com/img/2015/03/25-1427264648-rohit-600.jpg" 
+      alt="Rohit Sharma playing a shot in 2015" onclick="openLightbox(this)" tabindex="0">
+      <figcaption>2015 World Cup Action</figcaption>
+    </figure>
+
+    <figure>
+      <img src="https://www.livemint.com/lm-img/img/2024/07/03/original/Rohit_Sharma_World_Cup_1720011997730.jpg"
+     alt="Rohit Sharma portrait photo" onclick="openLightbox(this)" tabindex="0">
+      <figcaption>Official Portrait - Captain</figcaption>
+    </figure>
+ <figure>
+      <img src="https://thecricketlounge.com/wp-content/uploads/2023/10/World-Cup-2023-Rohit-Sharma-Has-Hit-More-Number-Of-Sixes-Than-Any-Other-Team-2-scaled.webp" 
+      alt="Rohit Sharma celebrating a century in 2023" onclick="openLightbox(this)" tabindex="0">
+      <figcaption>Century Celebration - 2023</figcaption>
+    </figure>
+     <figure>
+      <img src="https://wallpapercave.com/wp/wp7511042.jpg" 
+      alt="Rohit Sharma test captain" onclick="openLightbox(this)" tabindex="0">
+      <figcaption>Test Captain</figcaption>
+    </figure>
+  </section>
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()" role="dialog" aria-label="Image lightbox preview">
+    <img id="lightbox-img" src="" alt="Full view">
+    <div class="close-text">Click or press ESC to close</div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function openLightbox(img) {
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.style.display = 'flex';
+      lightbox.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+      lightboxImg.src = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('keydown', e => {
+        if (e.key === 'Enter') openLightbox(e.target);
+      });
+    });
+  </script>
+
+</body>
+</html>
+
+
