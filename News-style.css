@@ -1,0 +1,74 @@
+body {
+  font-family: 'Roboto', sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+  padding: 30px;
+  height: 160vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Base Card Style */
+.news-box {
+  background-color: #f0e2f0;
+  border-left: 6px solid #b53f9a;
+  border-radius: 10px;
+  padding: 25px 20px 20px 20px;
+  width: 350px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.news-box h2 {
+  margin-top: 0;
+  color: #333;
+  font-size: 22px;
+}
+
+.news-box p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: #555;
+}
+
+/* Positioning Styles */
+.relative {
+  position: relative;
+  left: 15px;
+}
+
+.absolute {
+  position: absolute;
+  top: 120px;
+  right: 40px;
+  background-color: #e8eaf6;
+}
+
+.fixed {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background-color: #fff3e0;
+  border-left-color: #ff9800;
+}
+
+/* Tag badge */
+.tag {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background-color: #3f51b5;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.fixed .tag {
+  background-color: #f57c00;
+}
+
+

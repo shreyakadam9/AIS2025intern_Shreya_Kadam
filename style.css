@@ -1,0 +1,34 @@
+body {
+  background-color: #e3f2fd;
+  font-family: 'Helvetica Neue', sans-serif;
+  padding: 50px;
+  color: #0d47a1;
+  text-align: center;
+}
+
+h1 {
+  font-size: 38px;
+  color: #181a1b;
+}
+
+p {
+  font-size: 20px;
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+a {
+  color: #ec2e08;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #bbdefb;
+  border-radius: 6px;
+}
+a:hover {
+  background-color: #90caf9;
+}
+
