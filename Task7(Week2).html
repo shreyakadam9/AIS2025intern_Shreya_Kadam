@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 7: DOM Manipulation - Scoreboard</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #f3faff;
+      padding: 40px;
+    }
+    .scoreboard {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: inline-block;
+    }
+    .highlight {
+      color: darkgreen;
+      font-weight: bold;
+      font-size: 1.3em;
+    }
+  </style>
+</head>
+<body>
+  <div class="scoreboard">
+    <h2 id="match">India vs Pakistan</h2>
+    <p id="liveScore">Score: 120/3</p>
+    <button id="updateBtn">Add 6 Runs</button>
+    <button id="toggleBtn">Toggle Score</button>
+  </div>
+
+  <script>
+    const scorePara = document.querySelector("#liveScore");
+    const updateBtn = document.querySelector("#updateBtn");
+    const toggleBtn = document.querySelector("#toggleBtn");
+
+    let currentRuns = 120;
+    let wickets = 3;
+    let clickCount = 0;
+
+    updateBtn.addEventListener("click", () => {
+      currentRuns += 6;
+      clickCount++;
+
+      scorePara.textContent = `Score: ${currentRuns}/${wickets}`;
+      scorePara.classList.add("highlight");
+
+      setTimeout(() => {
+        scorePara.classList.remove("highlight");
+      }, 1000);
+
+      if (clickCount >= 3) {
+        updateBtn.remove(); 
+      }
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      if (scorePara.style.display === "none") {
+        scorePara.style.display = "block";
+      } else {
+        scorePara.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>

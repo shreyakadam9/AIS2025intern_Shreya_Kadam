@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Match Prediction Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff8e1;
+      padding: 40px;
+      text-align: center;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select {
+      width: 250px;
+      padding: 10px;
+      margin: 10px;
+      display: block;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+<h2>🏆 Predict the Match Winner!</h2>
+    <form id="predictionForm">
+    <input type="text" id="userName" placeholder="Your Name">
+    <div id="nameError" class="error"></div>
+    <select id="teamSupport">
+      <option value="">--Select Your Team--</option>
+      <option value="India">India</option>
+      <option value="Australia">Australia</option>
+      <option value="England">England</option>
+      <option value="South Africa">South Africa</option>
+    </select>
+    <div id="supportError" class="error"></div>
+    <input type="text" id="predictedWinner" placeholder="Predicted Winner (e.g. India)">
+    <div id="winnerError" class="error"></div>
+    <button type="submit">Submit Prediction</button>
+ </form>
+ <script>
+    const form = document.getElementById("predictionForm");
+    const userName = document.getElementById("userName");
+    const teamSupport = document.getElementById("teamSupport");
+    const predictedWinner = document.getElementById("predictedWinner");
+    const nameError = document.getElementById("nameError");
+    const supportError = document.getElementById("supportError");
+    const winnerError = document.getElementById("winnerError");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let valid = true;
+      nameError.textContent = "";
+      supportError.textContent = "";
+      winnerError.textContent = "";
+     if (userName.value.trim() === "") {
+        nameError.textContent = "Name is required.";
+        valid = false;
+      }
+     if (teamSupport.value === "") {
+        supportError.textContent = "Please select the team you support.";
+        valid = false;
+      }
+     const allowedTeams = ["India", "Australia", "England", "South Africa"];
+      if (!allowedTeams.includes(predictedWinner.value.trim())) {
+        winnerError.textContent = "Enter a valid team name (India, Australia, etc.)";
+        valid = false;
+      }
+   if(valid) {
+        alert(`Thanks ${userName.value}! You predicted: ${predictedWinner.value} will win.`);
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
