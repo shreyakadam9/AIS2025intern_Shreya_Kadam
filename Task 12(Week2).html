@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Attractive Book Preview Modal</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0eafc, #cfdef3);
+      margin: 0;
+      padding: 50px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #2c3e50;
+    }
+
+    .preview-btn {
+      background: #6a11cb;
+      background: linear-gradient(to right, #2575fc, #6a11cb);
+      color: white;
+      border: none;
+      padding: 14px 24px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .preview-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 100vw;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: left;
+      display: flex;
+      gap: 20px;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.3s ease;
+    }
+
+    .modal.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .modal img {
+      width: 120px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .modal-content {
+      flex: 1;
+    }
+
+    .modal-content h2 {
+      margin: 0;
+      color: #2c3e50;
+    }
+
+    .modal-content p {
+      margin: 8px 0;
+      color: #555;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      color: #888;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .close-btn:hover {
+      color: #e74c3c;
+    }
+
+    .modal-wrapper {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 Book Preview Modal</h1>
+  <button class="preview-btn" id="openModal">Preview "The Time Machine"</button>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-wrapper">
+      <button class="close-btn" id="closeBtn">&times;</button>
+      <div class="modal" id="modal">
+        <img src="https://covers.openlibrary.org/b/id/7222246-M.jpg" alt="Book Cover">
+        <div class="modal-content">
+          <h2>The Time Machine</h2>
+          <p><strong>Author:</strong> H.G. Wells</p>
+          <p><strong>Year:</strong> 1895</p>
+          <p><strong>Description:</strong> A classic sci-fi tale where a Victorian scientist invents a machine that travels through time, exploring distant futures and societal evolution.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('openModal');
+    const closeBtn = document.getElementById('closeBtn');
+    const overlay = document.getElementById('modalOverlay');
+    const modal = document.getElementById('modal');
+
+    openBtn.addEventListener('click', () => {
+      overlay.style.display = 'flex';
+      setTimeout(() => modal.classList.add('active'), 10);
+    });
+
+    const closeModal = () => {
+      modal.classList.remove('active');
+      setTimeout(() => overlay.style.display = 'none', 300);
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeModal();
+    });
+  </script>
+
+</body>
+</html>
