@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lightbox Gallery - Wonders of the World</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 30px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    figure {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    figure img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    figure:hover img {
+      transform: scale(1.05);
+    }
+
+    figcaption {
+      padding: 10px;
+      background: #ffffffdd;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .lightbox {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌍 Wonders of the World</h1>
+
+  <div class="gallery">
+    <figure>
+      <a href="#img1"><img src="https://via.placeholder.com/400x250?text=Taj+Mahal" alt="Taj Mahal"></a>
+      <figcaption>Taj Mahal – India</figcaption>
+    </figure>
+    <figure>
+      <a href="#img2"><img src="https://via.placeholder.com/400x250?text=Great+Wall" alt="Great Wall"></a>
+      <figcaption>Great Wall of China</figcaption>
+    </figure>
+    <figure>
+      <a href="#img3"><img src="https://via.placeholder.com/400x250?text=Petra+Jordan" alt="Petra"></a>
+      <figcaption>Petra – Jordan</figcaption>
+    </figure>
+  </div>
+
+  <!-- Lightbox Views -->
+  <div id="img1" class="lightbox" onclick="location.hash=''">
+    <img src="https://via.placeholder.com/1000x600?text=Taj+Mahal+Full" alt="Taj Mahal Full View">
+  </div>
+  <div id="img2" class="lightbox" onclick="location.hash=''">
+    <img src="https://via.placeholder.com/1000x600?text=Great+Wall+Full" alt="Great Wall Full View">
+  </div>
+  <div id="img3" class="lightbox" onclick="location.hash=''">
+    <img src="https://via.placeholder.com/1000x600?text=Petra+Full" alt="Petra Full View">
+  </div>
+
+</body>
+</html>
